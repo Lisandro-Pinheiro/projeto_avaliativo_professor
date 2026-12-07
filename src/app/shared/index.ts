@@ -1,4 +1,7 @@
 // BARREL: um único ponto de importação -> import { ... } from '@shared';
+export * from './components/card-evento/card-evento';
+export * from './components/estado-tela/estado-tela';
+export * from './components/page-header/page-header';
 export * from './directives/destaque-vagas';
 export * from './domain/evento-base';
 export * from './domain/evento-factory';
@@ -10,4 +13,6 @@ export * from './models/inscricao';
 export * from './models/palestrante';
 export * from './models/usuario';
 export * from './pipes/preco-ou-gratis-pipe';
+export * from './shared-module';
+export * from './utils/filtrar-eventos';
 export * from './utils/vagas';

@@ -1,0 +1,67 @@
+<app-page-header titulo="Eventos" subtitulo="Presenciais e online" />
+
+<form class="filtros" [formGroup]="filtros" role="search">
+  <mat-form-field appearance="outline">
+    <mat-label>Buscar por título</mat-label>
+    <input matInput type="search" formControlName="termo" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Categoria</mat-label>
+    <select matNativeControl formControlName="categoria">
+      <option value="">Todas</option>
+      @for (categoria of categorias; track categoria) {
+        <option [value]="categoria">{{ categoria }}</option>
+      }
+    </select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Modalidade</mat-label>
+    <select matNativeControl formControlName="modalidade">
+      <option value="">Todas</option>
+      @for (modalidade of modalidades; track modalidade) {
+        <option [value]="modalidade">{{ modalidade }}</option>
+      }
+    </select>
+  </mat-form-field>
+</form>
+
+@if (tela(); as estado) {
+  @switch (estado.status) {
+    @case ('carregando') {
+      <app-estado-tela tipo="carregando" mensagem="Carregando eventos…" />
+    }
+    @case ('erro') {
+      <app-estado-tela
+        tipo="erro"
+        [mensagem]="estado.mensagem"
+        rotuloAcao="Tentar de novo"
+        (acao)="recarregar()"
+      />
+    }
+    @case ('ok') {
+      <p class="visualmente-oculto" role="status">{{ estado.eventos.length }} eventos na lista</p>
+      <ul class="grade-eventos">
+        @for (evento of estado.eventos; track evento.id) {
+          <li>
+            <app-card-evento
+              [evento]="evento"
+              [prioridade]="$index < 3"
+              (inscrever)="inscrever($event)"
+            />
+          </li>
+        } @empty {
+          <li class="vazio">
+            <app-estado-tela
+              tipo="vazio"
+              mensagem="Nenhum evento encontrado."
+              rotuloAcao="Limpar filtros"
+              (acao)="limparFiltros()"
+            />
+          </li>
+        }
+      </ul>
+    }
+  }
+}

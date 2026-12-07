@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  height: 100%;
+}
+.card {
+  height: 100%;
+  overflow: hidden;
+}
+.card__imagem {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.card__titulo {
+  font-size: 1.1rem;
+  margin-block: 0.5rem;
+  a {
+    color: inherit;
+  }
+}
+.card__tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.card__rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+mat-card-actions {
+  margin-top: auto;
+  padding: 0 1rem 1rem;
+}
