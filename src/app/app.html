@@ -1,0 +1,8 @@
+<a class="pular" href="#conteudo" (click)="irParaConteudo($event, conteudo)">
+  Pular para o conteúdo
+</a>
+<app-header />
+<main #conteudo id="conteudo" class="conteiner" tabindex="-1">
+  <router-outlet />
+</main>
+<app-footer />

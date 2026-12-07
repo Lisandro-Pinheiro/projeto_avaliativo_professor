@@ -1,9 +1,18 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Footer } from '@core/layout/footer/footer';
+import { Header } from '@core/layout/header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<main class="conteiner"><router-outlet /></main>',
+  imports: [RouterOutlet, Header, Footer],
+  templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
-export class App {}
+export class App {
+  // Com <base href="/">, "#conteudo" recarregaria o Início: movemos o foco por código.
+  irParaConteudo(evento: Event, conteudo: HTMLElement): void {
+    evento.preventDefault();
+    conteudo.focus();
+  }
+}
