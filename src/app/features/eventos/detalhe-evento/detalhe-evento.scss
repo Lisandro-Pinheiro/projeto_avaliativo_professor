@@ -1,0 +1,40 @@
+.detalhe {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+.capa {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0;
+}
+.palestrante {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.palestrante img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+a {
+  color: var(--primaria-escura);
+}
+a[mat-flat-button] {
+  color: #fff;
+}
+.clima {
+  margin-top: 2rem;
+}
