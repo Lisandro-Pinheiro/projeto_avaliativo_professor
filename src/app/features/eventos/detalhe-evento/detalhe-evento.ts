@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 import { EventoService } from '@core/services/evento-service';
+import { InscricoesFacade } from '@core/state/inscricoes-facade';
 import { EstadoTela } from '@shared/components/estado-tela/estado-tela';
 import { DestaqueVagas } from '@shared/directives/destaque-vagas';
 import { EventoBase } from '@shared/domain/evento-base';
@@ -36,6 +37,7 @@ interface Detalhe {
 })
 export class DetalheEvento {
   private readonly service = inject(EventoService);
+  private readonly inscricoes = inject(InscricoesFacade);
 
   /** Preenchido pelo parâmetro :id da rota (withComponentInputBinding). */
   readonly id = input.required<string>();
@@ -47,7 +49,7 @@ export class DetalheEvento {
 
   protected readonly restantes = computed(() => {
     const evento = this.detalhe().evento;
-    return evento?.vagasRestantes ?? 0;
+    return evento ? this.inscricoes.vagasRestantes(evento) : 0;
   });
 
   protected readonly cidade = computed(() => {
