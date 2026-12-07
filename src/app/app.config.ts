@@ -21,6 +21,7 @@ import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { persistir, restaurar } from '@core/state/inscricoes.effects';
 import { inscricoesFeature } from '@core/state/inscricoes.feature';
 import { environment } from '@env/environment';
+import { provideNgxMask } from 'ngx-mask';
 import { routes } from './app.routes';
 
 registerLocaleData(localePt);
@@ -32,6 +33,7 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
     provideHttpClient(withInterceptors([authInterceptor])),
+    provideNgxMask(),
     provideStore(),
     provideState(inscricoesFeature),
     provideEffects({ restaurar, persistir }),
