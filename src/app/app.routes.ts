@@ -39,6 +39,11 @@ export const routes: Routes = [
       import('@features/auth/acesso-negado/acesso-negado').then((m) => m.AcessoNegado),
   },
   {
+    path: 'admin',
+    canMatch: [perfilGuard('admin')],
+    loadChildren: () => import('@features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
+  {
     path: '**',
     title: 'Página não encontrada | TechAgenda',
     loadComponent: () =>
