@@ -1,0 +1,15 @@
+@use 'mixins' as m;
+
+.filtros {
+  display: grid;
+  gap: 0 1rem;
+}
+.vazio {
+  grid-column: 1 / -1;
+}
+
+@include m.a-partir-de('tablet') {
+  .filtros {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}

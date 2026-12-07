@@ -1,0 +1,22 @@
+<section class="hero">
+  <h1>Encontre o seu próximo evento de tecnologia</h1>
+  <p>Meetups, workshops, palestras e hackathons de Santa Catarina em um só lugar.</p>
+  <a mat-flat-button routerLink="/eventos">Ver todos os eventos</a>
+</section>
+
+@if (proximos().length) {
+  <section>
+    <h2>Próximos eventos</h2>
+    <ul class="grade-eventos">
+      @for (evento of proximos(); track evento.id) {
+        <li class="destaque">
+          <h3>
+            <a [routerLink]="['/eventos', evento.id]">{{ evento.titulo }}</a>
+          </h3>
+          <p>{{ evento.data | date: "dd/MM/yyyy 'às' HH'h'mm" }}</p>
+          <p>{{ evento.obterLocalExibicao() }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}
