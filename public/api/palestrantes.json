@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "Ana Souza",
+    "mini": "Engenheira front-end e mentora de comunidades",
+    "foto": "img/palestrante.svg"
+  },
+  {
+    "id": 2,
+    "nome": "Bruno Lima",
+    "mini": "Analista de dados",
+    "foto": "img/palestrante.svg"
+  },
+  {
+    "id": 3,
+    "nome": "Carla Dias",
+    "mini": "Recrutadora técnica",
+    "foto": "img/palestrante.svg"
+  },
+  {
+    "id": 4,
+    "nome": "Diego Rocha",
+    "mini": "Desenvolvedor back-end",
+    "foto": "img/palestrante.svg"
+  }
+]

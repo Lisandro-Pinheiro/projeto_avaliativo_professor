@@ -1,0 +1,20 @@
+// Cores e pontos de quebra em um só lugar.
+$cores: (
+  'primaria': #456f26,
+  'primaria-escura': #2f4d19,
+  'primaria-clara': #e9f1e1,
+  'texto': #1f2a17,
+  'texto-suave': #55604b,
+  'borda': #d6dccf,
+  'alerta': #8a3f00,
+  'alerta-fundo': #fff1dc,
+  'erro': #b00020,
+  'fundo': #f7f9f4,
+);
+
+$breakpoints: (
+  'tablet': 600px,
+  'desktop': 960px,
+);
+
+$largura-maxima: 1100px;

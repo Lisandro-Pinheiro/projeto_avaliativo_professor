@@ -1,0 +1,21 @@
+// Estilos globais. Regra do Sass: todos os @use vêm primeiro.
+@use '@angular/material' as mat;
+@use 'base';
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: "Roboto, 'Segoe UI', Arial, sans-serif",
+        brand-family: "Roboto, 'Segoe UI', Arial, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+  // Verde da identidade visual do projeto (contraste AA sobre branco).
+  --mat-sys-primary: #456f26;
+}
