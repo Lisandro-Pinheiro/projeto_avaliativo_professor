@@ -1,4 +1,5 @@
 // BARREL: um único ponto de importação -> import { ... } from '@shared';
+export * from './directives/destaque-vagas';
 export * from './domain/evento-base';
 export * from './domain/evento-factory';
 export * from './domain/evento-online';
