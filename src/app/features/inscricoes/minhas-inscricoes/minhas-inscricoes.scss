@@ -1,0 +1,28 @@
+.anuncio:not(:empty) {
+  background: var(--primaria-clara);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+.lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.total {
+  text-align: right;
+}
+a {
+  color: var(--primaria-escura);
+}

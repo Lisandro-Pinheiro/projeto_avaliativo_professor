@@ -1,0 +1,37 @@
+<mat-card class="card" appearance="outlined">
+  <img
+    class="card__imagem"
+    [ngSrc]="evento.imagem"
+    [priority]="prioridade"
+    width="400"
+    height="225"
+    alt=""
+  />
+  <mat-card-content>
+    <p class="card__tags">
+      <span class="tag">{{ evento.categoria }}</span>
+      <!-- diretiva de atributo nativa -->
+      <span class="tag" [ngClass]="'tag--' + evento.modalidade">{{ evento.modalidade }}</span>
+    </p>
+    <h2 class="card__titulo">
+      <a [routerLink]="['/eventos', evento.id]">{{ evento.titulo }}</a>
+    </h2>
+    <p>{{ evento.data | date: "dd 'de' MMMM, HH'h'mm" }}</p>
+    <p>{{ evento.obterLocalExibicao() }}</p>
+    <p class="card__rodape">
+      <strong>{{ evento.preco | precoOuGratis }}</strong>
+      <span [appDestaqueVagas]="evento.vagasRestantes"></span>
+    </p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button
+      mat-flat-button
+      type="button"
+      [disabled]="evento.vagasRestantes <= 0"
+      [attr.aria-label]="'Inscrever-se em ' + evento.titulo"
+      (click)="inscrever.emit(evento)"
+    >
+      Inscrever-se
+    </button>
+  </mat-card-actions>
+</mat-card>

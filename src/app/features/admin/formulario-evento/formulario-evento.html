@@ -1,0 +1,77 @@
+<app-page-header [titulo]="id() ? 'Editar evento' : 'Novo evento'" />
+
+<form class="formulario" [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+  <mat-form-field appearance="outline">
+    <mat-label>Título</mat-label>
+    <input matInput formControlName="titulo" />
+    <mat-error>Mínimo de 5 caracteres.</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Descrição</mat-label>
+    <textarea matInput rows="4" formControlName="descricao"></textarea>
+    <mat-error>Mínimo de 10 caracteres.</mat-error>
+  </mat-form-field>
+  <div class="linha">
+    <mat-form-field appearance="outline">
+      <mat-label>Categoria</mat-label>
+      <select matNativeControl formControlName="categoria">
+        @for (categoria of categorias; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Modalidade</mat-label>
+      <select matNativeControl formControlName="modalidade">
+        @for (modalidade of modalidades; track modalidade) {
+          <option [value]="modalidade">{{ modalidade }}</option>
+        }
+      </select>
+    </mat-form-field>
+  </div>
+  <mat-form-field appearance="outline">
+    <mat-label>Data e hora</mat-label>
+    <input matInput type="datetime-local" formControlName="data" />
+    <mat-error>Informe a data.</mat-error>
+  </mat-form-field>
+
+  @if (form.controls.modalidade.value === 'presencial') {
+    <mat-form-field appearance="outline">
+      <mat-label>Local (Cidade - UF)</mat-label>
+      <input matInput formControlName="local" />
+      <mat-error>Informe o local.</mat-error>
+    </mat-form-field>
+  } @else {
+    <mat-form-field appearance="outline">
+      <mat-label>Link da transmissão</mat-label>
+      <input matInput type="url" formControlName="link" />
+      <mat-error>Informe o link.</mat-error>
+    </mat-form-field>
+  }
+
+  <div class="linha">
+    <mat-form-field appearance="outline">
+      <mat-label>Preço (0 = gratuito)</mat-label>
+      <input matInput type="number" min="0" step="0.01" formControlName="preco" />
+      <mat-error>Não pode ser negativo.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Vagas</mat-label>
+      <input matInput type="number" min="1" formControlName="vagas" />
+      <mat-error>Pelo menos 1 vaga.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Já inscritos</mat-label>
+      <input matInput type="number" min="0" formControlName="inscritos" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Código do palestrante</mat-label>
+      <input matInput type="number" min="1" formControlName="palestranteId" />
+    </mat-form-field>
+  </div>
+
+  <div class="acoes">
+    <button mat-flat-button type="submit" [disabled]="salvando() || somenteLeitura">Salvar</button>
+    <a mat-button routerLink="/admin">Cancelar</a>
+  </div>
+</form>

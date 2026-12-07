@@ -1,0 +1,37 @@
+<app-page-header titulo="Minhas inscrições" />
+
+<!-- A região já existe antes da mudança: o leitor de tela anuncia o texto novo. -->
+<p class="anuncio" role="status">{{ anuncio() }}</p>
+
+@if (inscricoes.total()) {
+  <ul class="lista">
+    @for (inscricao of inscricoes.minhas(); track inscricao.eventoId) {
+      <li>
+        <mat-card appearance="outlined">
+          <mat-card-content class="item">
+            <div>
+              <h2>{{ inscricao.tituloEvento }}</h2>
+              <p>
+                {{ inscricao.dataEvento | date: "dd/MM/yyyy 'às' HH'h'mm" }} ·
+                {{ inscricao.preco | precoOuGratis }}
+              </p>
+            </div>
+            <button
+              mat-stroked-button
+              type="button"
+              [attr.aria-label]="'Cancelar inscrição em ' + inscricao.tituloEvento"
+              (click)="cancelar(inscricao)"
+            >
+              Cancelar
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </li>
+    }
+  </ul>
+  <p class="total">
+    Valor total: <strong>{{ inscricoes.valorTotal() | precoOuGratis }}</strong>
+  </p>
+} @else {
+  <p>Você ainda não tem inscrições. <a routerLink="/eventos">Ver eventos</a></p>
+}

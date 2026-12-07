@@ -1,0 +1,10 @@
+<div
+  class="estado"
+  [class.estado--erro]="tipo() === 'erro'"
+  [attr.role]="tipo() === 'erro' ? 'alert' : 'status'"
+>
+  <p>{{ mensagem() }}</p>
+  @if (rotuloAcao()) {
+    <button mat-stroked-button type="button" (click)="acao.emit()">{{ rotuloAcao() }}</button>
+  }
+</div>

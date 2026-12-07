@@ -1,0 +1,32 @@
+<app-page-header titulo="Fale com a organização" />
+
+<form class="formulario" #formulario="ngForm" (ngSubmit)="enviar(formulario)" novalidate>
+  <mat-form-field appearance="outline">
+    <mat-label>Nome</mat-label>
+    <input matInput name="nome" [(ngModel)]="modelo.nome" required minlength="3" />
+    <mat-error>Informe seu nome (mínimo de 3 letras).</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>E-mail</mat-label>
+    <input matInput type="email" name="email" [(ngModel)]="modelo.email" required email />
+    <mat-error>Informe um e-mail válido.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mensagem</mat-label>
+    <textarea
+      matInput
+      name="mensagem"
+      rows="5"
+      [(ngModel)]="modelo.mensagem"
+      required
+      minlength="10"
+    ></textarea>
+    <mat-error>Escreva pelo menos 10 caracteres.</mat-error>
+  </mat-form-field>
+
+  <div class="acoes">
+    <button mat-flat-button type="submit">Enviar</button>
+  </div>
+</form>

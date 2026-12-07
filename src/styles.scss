@@ -1,0 +1,29 @@
+// Estilos globais. Regra do Sass: todos os @use vêm primeiro.
+@use '@angular/material' as mat;
+@use 'base';
+
+// Contorno de foco bem visível também nos componentes do Material (RF22).
+@include mat.strong-focus-indicators(
+  (
+    border-color: #2f4d19,
+    border-width: 3px,
+  )
+);
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$green-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: "Roboto, 'Segoe UI', Arial, sans-serif",
+        brand-family: "Roboto, 'Segoe UI', Arial, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+  // Verde da identidade visual do projeto (contraste AA sobre branco).
+  --mat-sys-primary: #456f26;
+}
