@@ -1,0 +1,11 @@
+/node_modules
+/dist
+/coverage
+/.angular
+/tmp
+npm-debug.log
+.DS_Store
+Thumbs.db
+
+# Chave do RapidAPI: gerada por scripts/gerar-chaves.mjs e NUNCA versionada
+src/environments/chaves.ts
