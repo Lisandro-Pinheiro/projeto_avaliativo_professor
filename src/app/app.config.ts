@@ -15,6 +15,12 @@ import {
   withPreloading,
 } from '@angular/router';
 import { authInterceptor } from '@core/auth/auth-interceptor';
+import { provideEffects } from '@ngrx/effects';
+import { provideState, provideStore } from '@ngrx/store';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { persistir, restaurar } from '@core/state/inscricoes.effects';
+import { inscricoesFeature } from '@core/state/inscricoes.feature';
+import { environment } from '@env/environment';
 import { routes } from './app.routes';
 
 registerLocaleData(localePt);
@@ -26,5 +32,9 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
     provideHttpClient(withInterceptors([authInterceptor])),
+    provideStore(),
+    provideState(inscricoesFeature),
+    provideEffects({ restaurar, persistir }),
+    provideStoreDevtools({ maxAge: 25, logOnly: environment.production }),
   ],
 };
