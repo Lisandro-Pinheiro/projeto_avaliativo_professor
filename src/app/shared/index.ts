@@ -16,3 +16,4 @@ export * from './pipes/preco-ou-gratis-pipe';
 export * from './shared-module';
 export * from './utils/filtrar-eventos';
 export * from './utils/vagas';
+export * from './utils/validar-cpf';
