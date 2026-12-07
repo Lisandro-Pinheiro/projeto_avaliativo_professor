@@ -7,6 +7,7 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideState, provideStore } from '@ngrx/store';
 import { inscricoesFeature } from '@core/state/inscricoes.feature';
+import { entrarComo } from '../testing/sessao-falsa';
 import { routes } from './app.routes';
 
 describe('rotas protegidas', () => {
@@ -35,5 +36,11 @@ describe('rotas protegidas', () => {
 
   it('visitante na inscrição de um evento vai para o login', async () => {
     expect(await visitar('/eventos/1/inscricao')).toContain('/login');
+  });
+
+  it('aluno não entra no admin', async () => {
+    entrarComo('aluno');
+
+    expect(await visitar('/admin')).toBe('/acesso-negado');
   });
 });

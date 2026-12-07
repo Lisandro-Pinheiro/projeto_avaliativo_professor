@@ -1,0 +1,51 @@
+<app-page-header titulo="Painel admin" subtitulo="Cadastro de eventos" />
+
+@if (somenteLeitura) {
+  <p class="aviso">Versão publicada: a gravação funciona apenas com a API local (npm run api).</p>
+} @else {
+  <p><a mat-flat-button routerLink="eventos/novo">Novo evento</a></p>
+}
+
+<div class="rolagem" role="region" aria-label="Tabela de eventos" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Evento</th>
+        <th scope="col">Data</th>
+        <th scope="col">Vagas</th>
+        <th scope="col">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (evento of eventos(); track evento.id) {
+        <tr>
+          <td>{{ evento.titulo }}</td>
+          <td>{{ evento.data | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ evento.vagasRestantes }}</td>
+          <td class="acoes">
+            @if (!somenteLeitura) {
+              <a
+                mat-button
+                [routerLink]="['eventos', evento.id, 'editar']"
+                [attr.aria-label]="'Editar ' + evento.titulo"
+                >Editar</a
+              >
+              <button
+                mat-button
+                type="button"
+                [attr.aria-label]="'Excluir ' + evento.titulo"
+                (click)="excluir(evento)"
+              >
+                Excluir
+              </button>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">Nenhum evento cadastrado.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
