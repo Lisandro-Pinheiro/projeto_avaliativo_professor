@@ -14,6 +14,7 @@ import {
   withComponentInputBinding,
   withPreloading,
 } from '@angular/router';
+import { authInterceptor } from '@core/auth/auth-interceptor';
 import { routes } from './app.routes';
 
 registerLocaleData(localePt);
@@ -24,6 +25,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding(), withPreloading(PreloadAllModules)),
     { provide: LOCALE_ID, useValue: 'pt-BR' },
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' },
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])),
   ],
 };
