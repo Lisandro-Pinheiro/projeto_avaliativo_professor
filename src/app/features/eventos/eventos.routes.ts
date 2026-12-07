@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from '@core/auth/auth-guard';
 
 export const EVENTOS_ROUTES: Routes = [
   {
@@ -14,7 +15,7 @@ export const EVENTOS_ROUTES: Routes = [
   {
     path: ':id/inscricao',
     title: 'Inscrição | TechAgenda',
-    canActivate: [() => import('@core/auth/auth-guard').then((m) => m.authGuard)],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./inscricao-evento/inscricao-evento').then((m) => m.InscricaoEvento),
   },

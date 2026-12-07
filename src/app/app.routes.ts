@@ -1,6 +1,6 @@
 // Mapa de rotas. Cada página é baixada só quando necessária (lazy loading).
 import { Routes } from '@angular/router';
-import { perfilGuard } from '@core/auth/auth-guard';
+import { authGuard, perfilGuard } from '@core/auth/auth-guard';
 
 export const routes: Routes = [
   {
@@ -16,7 +16,7 @@ export const routes: Routes = [
   {
     path: 'inscricoes',
     title: 'Minhas inscrições | TechAgenda',
-    canActivate: [() => import('@core/auth/auth-guard').then((m) => m.authGuard)],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('@features/inscricoes/minhas-inscricoes/minhas-inscricoes').then(
         (m) => m.MinhasInscricoes,
