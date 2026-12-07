@@ -1,0 +1,26 @@
+<app-page-header
+  titulo="Entrar"
+  subtitulo="Use um usuário de teste: emilys (admin) ou averyp (aluno)"
+/>
+
+<form class="formulario" [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+  <mat-form-field appearance="outline">
+    <mat-label>Usuário</mat-label>
+    <input matInput formControlName="username" autocomplete="username" />
+    <mat-error>Informe o usuário.</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha</mat-label>
+    <input matInput type="password" formControlName="password" autocomplete="current-password" />
+    <mat-error>Informe a senha.</mat-error>
+  </mat-form-field>
+
+  <p class="erro-texto" role="alert">{{ erro() }}</p>
+
+  <div class="acoes">
+    <button mat-flat-button type="submit" [disabled]="entrando()">
+      {{ entrando() ? 'Entrando…' : 'Entrar' }}
+    </button>
+  </div>
+</form>
