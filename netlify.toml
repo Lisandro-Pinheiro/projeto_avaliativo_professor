@@ -1,0 +1,10 @@
+# Deploy na Netlify: basta conectar o repositório.
+[build]
+  command = "npm run build"
+  publish = "dist/tech-agenda/browser"
+
+# SPA: qualquer rota devolve o index.html (evita 404 ao recarregar a página)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
