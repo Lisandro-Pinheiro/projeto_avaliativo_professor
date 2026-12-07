@@ -1,0 +1,23 @@
+<header>
+  <mat-toolbar class="barra">
+    <a class="logo" routerLink="/">TechAgenda</a>
+    <nav aria-label="Principal">
+      <a routerLink="/eventos" routerLinkActive="ativo" ariaCurrentWhenActive="page">Eventos</a>
+      <a routerLink="/inscricoes" routerLinkActive="ativo" ariaCurrentWhenActive="page">
+        Minhas inscrições <span class="contador">{{ inscricoes.total() }}</span>
+      </a>
+      <a routerLink="/contato" routerLinkActive="ativo" ariaCurrentWhenActive="page">Contato</a>
+      @if (auth.ehAdmin()) {
+        <a routerLink="/admin" routerLinkActive="ativo" ariaCurrentWhenActive="page">Admin</a>
+      }
+    </nav>
+    <div class="sessao">
+      @if (auth.usuario(); as usuario) {
+        <span>Olá, {{ usuario.nome }}</span>
+        <button mat-stroked-button type="button" (click)="auth.logout()">Sair</button>
+      } @else {
+        <a mat-stroked-button routerLink="/login">Entrar</a>
+      }
+    </div>
+  </mat-toolbar>
+</header>
