@@ -2,6 +2,14 @@
 @use '@angular/material' as mat;
 @use 'base';
 
+// Contorno de foco bem visível também nos componentes do Material (RF22).
+@include mat.strong-focus-indicators(
+  (
+    border-color: #2f4d19,
+    border-width: 3px,
+  )
+);
+
 html {
   @include mat.theme(
     (
