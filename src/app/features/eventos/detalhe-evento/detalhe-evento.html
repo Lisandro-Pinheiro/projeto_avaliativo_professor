@@ -1,0 +1,52 @@
+@if (detalhe(); as dados) {
+  @if (dados.status === 'carregando') {
+    <app-estado-tela tipo="carregando" mensagem="Carregando evento…" />
+  } @else if (dados.evento; as evento) {
+    <article class="detalhe">
+      <p><a routerLink="/eventos">← Voltar para os eventos</a></p>
+      <img class="capa" [ngSrc]="evento.imagem" width="800" height="450" alt="" priority />
+      <p class="tag">{{ evento.categoria }} · {{ evento.modalidade }}</p>
+      <h1>{{ evento.titulo }}</h1>
+      <p>{{ evento.descricao }}</p>
+      <dl>
+        <dt>Data</dt>
+        <dd>{{ evento.data | date: "dd 'de' MMMM 'de' yyyy, HH'h'mm" }}</dd>
+        <dt>Local</dt>
+        <dd>{{ evento.obterLocalExibicao() }}</dd>
+        <dt>Preço</dt>
+        <dd>{{ evento.preco | precoOuGratis }}</dd>
+        <dt>Vagas</dt>
+        <dd><span [appDestaqueVagas]="restantes()"></span></dd>
+      </dl>
+
+      @if (dados.palestrante; as pessoa) {
+        <section class="palestrante" aria-label="Palestrante">
+          <img [ngSrc]="pessoa.foto" width="64" height="64" alt="" />
+          <p>
+            <strong>{{ pessoa.nome }}</strong><br />{{ pessoa.mini }}
+          </p>
+        </section>
+      }
+
+      @if (restantes() > 0) {
+        <a mat-flat-button [routerLink]="['/eventos', evento.id, 'inscricao']">Inscrever-se</a>
+      } @else {
+        <p class="aviso">Inscrições encerradas: não há mais vagas.</p>
+      }
+
+      @if (cidade(); as nomeDaCidade) {
+        <section class="clima">
+          <h2>Clima no local</h2>
+          @defer (on viewport) {
+            <app-clima-evento [cidade]="nomeDaCidade" />
+          } @placeholder {
+            <p>Previsão do tempo</p>
+          }
+        </section>
+      }
+    </article>
+  } @else {
+    <h1>Evento não encontrado</h1>
+    <p><a routerLink="/eventos">Voltar para os eventos</a></p>
+  }
+}
